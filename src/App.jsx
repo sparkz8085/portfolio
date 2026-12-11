@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 import profilePic from './assets/profile.jpg'
+import PortraitReveal from './components/PortraitReveal'
 import './App.css'
 
 const projects = [
@@ -187,7 +188,7 @@ function App() {
             <div><span className="eyebrow">02 — A LITTLE ABOUT ME</span><h2>Curious by nature.<br /><em>Builder by habit.</em></h2></div>
           </div>
           <div className="about-grid">
-            <div className="portrait-card"><img src={profilePic} alt="Portrait of Kunal Sarkar" /><span>THE HUMAN BEHIND THE KEYBOARD</span></div>
+            <div className="portrait-card"><PortraitReveal src={profilePic} alt="Portrait of Kunal Sarkar" /><span>THE HUMAN BEHIND THE KEYBOARD</span></div>
             <div className="about-copy">
               <p className="about-lead">I’m currently pursuing a Bachelor of Computer Applications at B. P. Poddar Institute of Management and Technology.</p>
               <p>I enjoy exploring how software works — from building interfaces and APIs to experimenting with machine learning and Linux. I learn best by making things, finding what breaks, and improving them one step at a time.</p>

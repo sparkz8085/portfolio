@@ -1,0 +1,142 @@
+.portrait-reveal {
+  --reveal-x: 0px;
+  --reveal-y: 0px;
+  --reveal-radius: 150px;
+  --reveal-glow-radius: 174px;
+  --reveal-alpha: 0;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--corner-lg) - 5px);
+  background: #26271f;
+  isolation: isolate;
+  line-height: 0;
+  touch-action: pan-y;
+  transform: translateZ(0);
+}
+
+.portrait-reveal .portrait-reveal__base,
+.portrait-reveal .portrait-reveal__color,
+.portrait-reveal .portrait-reveal__glow {
+  display: block;
+  width: 100%;
+  max-width: none;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.portrait-reveal .portrait-reveal__base {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  filter: grayscale(1);
+  z-index: 0;
+}
+
+.portrait-reveal .portrait-reveal__color,
+.portrait-reveal .portrait-reveal__glow {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  pointer-events: none;
+  will-change: mask-position, mask-size, opacity;
+}
+
+.portrait-reveal .portrait-reveal__color {
+  z-index: 2;
+  opacity: var(--reveal-alpha);
+  filter: none;
+  -webkit-mask-image: radial-gradient(
+    circle closest-side,
+    #000 0%,
+    #000 30%,
+    rgba(0, 0, 0, 0.995) 39%,
+    rgba(0, 0, 0, 0.975) 47%,
+    rgba(0, 0, 0, 0.93) 55%,
+    rgba(0, 0, 0, 0.85) 62%,
+    rgba(0, 0, 0, 0.72) 69%,
+    rgba(0, 0, 0, 0.55) 76%,
+    rgba(0, 0, 0, 0.36) 83%,
+    rgba(0, 0, 0, 0.17) 90%,
+    rgba(0, 0, 0, 0.045) 96%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    #000 0%,
+    #000 30%,
+    rgba(0, 0, 0, 0.995) 39%,
+    rgba(0, 0, 0, 0.975) 47%,
+    rgba(0, 0, 0, 0.93) 55%,
+    rgba(0, 0, 0, 0.85) 62%,
+    rgba(0, 0, 0, 0.72) 69%,
+    rgba(0, 0, 0, 0.55) 76%,
+    rgba(0, 0, 0, 0.36) 83%,
+    rgba(0, 0, 0, 0.17) 90%,
+    rgba(0, 0, 0, 0.045) 96%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: calc(var(--reveal-radius) * 2) calc(var(--reveal-radius) * 2);
+  mask-size: calc(var(--reveal-radius) * 2) calc(var(--reveal-radius) * 2);
+  -webkit-mask-position: calc(var(--reveal-x) - var(--reveal-radius))
+    calc(var(--reveal-y) - var(--reveal-radius));
+  mask-position: calc(var(--reveal-x) - var(--reveal-radius))
+    calc(var(--reveal-y) - var(--reveal-radius));
+}
+
+.portrait-reveal .portrait-reveal__glow {
+  z-index: 1;
+  opacity: calc(var(--reveal-alpha) * 0.88);
+  filter: blur(20px) saturate(1.15) brightness(1.03);
+  transform: translateZ(0);
+  -webkit-mask-image: radial-gradient(
+    circle closest-side,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.94) 28%,
+    rgba(0, 0, 0, 0.9) 48%,
+    rgba(0, 0, 0, 0.74) 62%,
+    rgba(0, 0, 0, 0.5) 74%,
+    rgba(0, 0, 0, 0.26) 85%,
+    rgba(0, 0, 0, 0.08) 94%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.94) 28%,
+    rgba(0, 0, 0, 0.9) 48%,
+    rgba(0, 0, 0, 0.74) 62%,
+    rgba(0, 0, 0, 0.5) 74%,
+    rgba(0, 0, 0, 0.26) 85%,
+    rgba(0, 0, 0, 0.08) 94%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: calc(var(--reveal-glow-radius) * 2)
+    calc(var(--reveal-glow-radius) * 2);
+  mask-size: calc(var(--reveal-glow-radius) * 2)
+    calc(var(--reveal-glow-radius) * 2);
+  -webkit-mask-position: calc(var(--reveal-x) - var(--reveal-glow-radius))
+    calc(var(--reveal-y) - var(--reveal-glow-radius));
+  mask-position: calc(var(--reveal-x) - var(--reveal-glow-radius))
+    calc(var(--reveal-y) - var(--reveal-glow-radius));
+}
+
+@media (hover: none), (pointer: coarse) {
+  .portrait-reveal .portrait-reveal__glow {
+    display: none;
+  }
+
+  .portrait-reveal .portrait-reveal__color {
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
